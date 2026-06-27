@@ -1,0 +1,90 @@
+# =========================
+# EDITH Master .gitignore
+# =========================
+
+# -------------------------
+# 1. Python (Backend)
+# -------------------------
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environments
+venv/
+env/
+.env/
+Scripts/
+
+# -------------------------
+# 2. Node & React (Frontend)
+# -------------------------
+node_modules/
+dist/
+dist-ssr/
+build/
+.npm/
+
+# -------------------------
+# 3. Tauri & Rust (App Shell)
+# -------------------------
+src-tauri/target/
+# Note: We do NOT ignore Cargo.lock or package-lock.json, 
+# as they ensure consistent builds across machines.
+
+# -------------------------
+# 4. Secrets & Keys (CRITICAL)
+# -------------------------
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.pem
+
+# -------------------------
+# 5. OS & Editor Files
+# -------------------------
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Mac (Just in case you share it)
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# VS Code & IDEs
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# =========================
+# EDITH Runtime Data
+# =========================
+
+# SQLite databases
+backend/data/*.db
+backend/data/*.db-journal
+backend/data/*.db-wal
+backend/data/*.db-shm
+
+# Python cache
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Logs
+backend/logs/*
+*.log
+
+# Tauri build
+src-tauri/target/
+
+# AI models (optional)
+backend/models/

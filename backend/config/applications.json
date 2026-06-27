@@ -1,0 +1,44 @@
+{
+    "vscode": {
+        "path": "F:\\Applications\\Microsoft VS Code\\Code.exe",
+        "aliases": [
+            "vs code",
+            "visual studio code",
+            "vscode",
+            "code editor",
+            "editor"
+        ]
+    },
+
+    "chrome": {
+        "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+        "aliases": [
+            "chrome",
+            "google chrome",
+            "browser"
+        ]
+    },
+
+    "cmd": {
+        "path": "cmd.exe",
+        "aliases": [
+            "cmd",
+            "command prompt"
+        ]
+    },
+
+    "powershell": {
+        "path": "powershell.exe",
+        "aliases": [
+            "powershell"
+        ]
+    },
+
+    "explorer": {
+        "path": "explorer.exe",
+        "aliases": [
+            "explorer",
+            "file explorer"
+        ]
+    }
+}
