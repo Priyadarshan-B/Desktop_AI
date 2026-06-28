@@ -1,48 +1,47 @@
-from .intent import Intent
-
 from .router import intent_router
 
-from app.services.applications.application_service import application_service
-from app.services.system.system_service import system_service
-from app.services.files.file_service import file_service
+from app.services.registry.command_registry import command_registry
+
+import app.services.registry.register_services
 
 
 class Dispatcher:
 
-    def dispatch(
+    def dispatch(self, command):
 
-        self,
+        # ---------------------------------------
+        # Use intent resolved by the pipeline
+        # ---------------------------------------
 
-        message: str,
+        if command.intent:
 
-    ):
+            intent = command.intent
 
-        intent = intent_router.classify(
+        else:
 
-            message
+            intent = intent_router.classify(
+                command.normalized
+            ).value
 
-        )
+            command.intent = intent
 
-        if intent == Intent.APPLICATION:
+        print(f"Detected Intent : {intent}")
 
-            result = application_service.handle(message)
+        service = command_registry.get(intent)
 
-            if result:
+        print(f"Service : {service}")
 
-                return result
-            
-        if intent == Intent.SYSTEM:
+        if service:
 
-            result = system_service.handle(message)
+            result = service.handle(command)
 
-            if result:
-                return result
-            
-        if intent == Intent.FILE:
+            print(f"Service Result : {result}")
 
-            result = file_service.handle(message)
+            return result
 
-            if result:
-                return result
-            
+        print("No service found.")
+
+        return None
+
+
 dispatcher = Dispatcher()

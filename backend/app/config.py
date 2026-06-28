@@ -2,11 +2,29 @@ import json
 
 from app.core.paths import CONFIG_DIR
 
-APPLICATIONS_FILE = CONFIG_DIR / "applications.json"
 
-with open(
-    APPLICATIONS_FILE,
-    "r",
-    encoding="utf-8",
-) as f:
-    APPLICATIONS = json.load(f)
+def load_json(filename: str):
+
+    file_path = CONFIG_DIR / filename
+
+    if not file_path.exists():
+        raise FileNotFoundError(
+            f"Configuration file not found: {file_path}"
+        )
+
+    with open(
+        file_path,
+        "r",
+        encoding="utf-8",
+    ) as f:
+
+        return json.load(f)
+
+
+APPLICATIONS = load_json(
+    "applications.json"
+)
+
+WEBSITES = load_json(
+    "websites.json"
+)

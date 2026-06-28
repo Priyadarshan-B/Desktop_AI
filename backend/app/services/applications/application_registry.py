@@ -14,6 +14,7 @@ class ApplicationRegistry:
             for alias in aliases:
 
                 if alias.lower() in text:
+
                     return app_name
 
         return None

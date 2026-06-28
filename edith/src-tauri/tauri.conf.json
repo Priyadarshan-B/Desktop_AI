@@ -11,12 +11,17 @@
   },
   "app": {
     "windows": [
-      {
-        "title": "edith",
-        "width": 800,
-        "height": 600
-      }
-    ],
+  {
+    "title": "EDITH",
+    "width": 1400,
+    "height": 900,
+    "minWidth": 1200,
+    "minHeight": 800,
+    "center": true,
+    "resizable": true,
+    "maximized": true
+  }
+],
     "security": {
       "csp": null
     }

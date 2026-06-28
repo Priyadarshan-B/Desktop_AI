@@ -1,5 +1,8 @@
 from .intent import Intent
-from .keywords import *
+from .keywords import SYSTEM_KEYWORDS, FILE_KEYWORDS
+
+from app.services.applications.application_registry import application_registry
+from app.services.browser.browser_registry import browser_registry
 
 
 class IntentRouter:
@@ -8,17 +11,25 @@ class IntentRouter:
 
         text = message.lower()
 
-        if any(word in text for word in APPLICATION_KEYWORDS):
+        # Applications
+        if application_registry.find(text):
+
             return Intent.APPLICATION
 
+        # Browser
+        if browser_registry.find(text):
+
+            return Intent.WEB
+
+        # System
         if any(word in text for word in SYSTEM_KEYWORDS):
+
             return Intent.SYSTEM
 
+        # Files
         if any(word in text for word in FILE_KEYWORDS):
-            return Intent.FILE
 
-        if any(word in text for word in WEB_KEYWORDS):
-            return Intent.WEB
+            return Intent.FILE
 
         return Intent.AI
 

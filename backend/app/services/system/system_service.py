@@ -4,11 +4,19 @@ from .power import power_service
 
 class SystemService:
 
-    def handle(self, message: str):
+    def handle(self, command):
 
-        text = message.lower()
+        print("\n========== System Service ==========")
+        print(f"Action : {command.action}")
+        print(f"Target : {command.target}")
 
-        if "cpu" in text:
+        target = (command.target or "").lower()
+
+        # ---------------------------------------
+        # CPU
+        # ---------------------------------------
+
+        if target in ["cpu", "processor"]:
 
             cpu = system_monitor.cpu()
 
@@ -18,7 +26,11 @@ class SystemService:
                 f"Frequency: {cpu['frequency']} MHz"
             )
 
-        if "ram" in text or "memory" in text:
+        # ---------------------------------------
+        # RAM
+        # ---------------------------------------
+
+        if target in ["ram", "memory"]:
 
             ram = system_monitor.ram()
 
@@ -27,7 +39,11 @@ class SystemService:
                 f"{ram['used']} GB / {ram['total']} GB"
             )
 
-        if "battery" in text:
+        # ---------------------------------------
+        # Battery
+        # ---------------------------------------
+
+        if target == "battery":
 
             battery = system_monitor.battery()
 
@@ -39,7 +55,11 @@ class SystemService:
                 f"Charging: {'Yes' if battery['charging'] else 'No'}"
             )
 
-        if "disk" in text or "storage" in text:
+        # ---------------------------------------
+        # Disk
+        # ---------------------------------------
+
+        if target in ["disk", "storage"]:
 
             disk = system_monitor.disk()
 
@@ -48,11 +68,16 @@ class SystemService:
                 f"{disk['used']} GB / {disk['total']} GB"
             )
 
-        if (
-            "system status" in text
-            or "system information" in text
-            or "health report" in text
-        ):
+        # ---------------------------------------
+        # System Status
+        # ---------------------------------------
+
+        if target in [
+            "system",
+            "system status",
+            "system information",
+            "health report",
+        ]:
 
             cpu = system_monitor.cpu()
             ram = system_monitor.ram()
@@ -61,24 +86,34 @@ class SystemService:
             system = system_monitor.system()
 
             report = (
-                f"🖥️ System: {system['platform']}\n"
-                f"💻 CPU: {cpu['usage']}%\n"
-                f"🧠 RAM: {ram['percent']}%\n"
-                f"💾 Disk: {disk['percent']}%"
+                f"🖥️ System : {system['platform']}\n"
+                f"💻 CPU    : {cpu['usage']}%\n"
+                f"🧠 RAM    : {ram['percent']}%\n"
+                f"💾 Disk   : {disk['percent']}%"
             )
 
             if battery:
-                report += f"\n🔋 Battery: {battery['percent']}%"
+
+                report += (
+                    f"\n🔋 Battery: {battery['percent']}%"
+                )
 
             return report
 
-        if "shutdown" in text:
+        # ---------------------------------------
+        # Power Commands
+        # ---------------------------------------
+
+        if command.action == "shutdown":
+
             return power_service.shutdown()
 
-        if "restart" in text:
+        if command.action == "restart":
+
             return power_service.restart()
 
-        if "lock" in text:
+        if command.action == "lock":
+
             return power_service.lock()
 
         return None

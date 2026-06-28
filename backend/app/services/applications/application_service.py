@@ -1,39 +1,52 @@
-from app.config import APPLICATIONS
-from .application_registry import application_registry
-
-import subprocess
 import os
+import subprocess
 
 
 class ApplicationService:
 
-    def handle(self, message: str):
+    def handle(self, command):
 
-        print("Incoming Message:", message)
+        print("\n========== Application Service ==========")
+        print(f"Target : {command.target}")
 
-        app_name = application_registry.find(message)
+        # ---------------------------------------
+        # Entity must already be resolved
+        # ---------------------------------------
 
-        print("Matched App:", app_name)
+        if not command.entity:
 
-        if app_name is None:
+            print("No resolved application entity.")
+
             return None
 
-        application = APPLICATIONS[app_name]
+        path = command.entity["path"]
 
-        print("Application:", application)
-
-        path = application["path"]
-
-        print("Path:", path)
+        print(f"Executable : {path}")
 
         if path.endswith(".exe"):
 
             if not os.path.exists(path):
-                return f"{app_name} executable not found."
 
-        subprocess.Popen([path])
+                return (
+                    f"Executable not found:\n\n"
+                    f"{path}"
+                )
 
-        return f"Opening {app_name.title()}."
+        try:
+
+            subprocess.Popen([path])
+
+            return (
+                f"Opening {command.target.title()}."
+            )
+
+        except Exception as e:
+
+            return (
+                f"Failed to launch "
+                f"{command.target}.\n\n"
+                f"{e}"
+            )
 
 
 application_service = ApplicationService()

@@ -6,75 +6,65 @@ from .file_open import file_open
 
 class FileService:
 
-    def handle(self, message: str):
+    def handle(self, command):
 
-        text = message.lower()
+        print("\n========== File Service ==========")
+        print(f"Action : {command.action}")
+        print(f"Target : {command.target}")
 
-        # ------------------------
-        # OPEN FILE
-        # ------------------------
+        if not command.target:
+            return None
 
-        if "open" in text:
+        filename = command.target
 
-            filename = (
-                text.replace("open", "")
-                .replace("file", "")
-                .strip()
+        db = SessionLocal()
+
+        try:
+
+            files = file_repository.search(
+                db,
+                filename,
             )
 
-            db = SessionLocal()
+        finally:
 
-            try:
+            db.close()
 
-                files = file_repository.search(db, filename)
+        if not files:
 
-            finally:
+            return f'No file found matching "{filename}".'
 
-                db.close()
+        # ---------------------------------------
+        # OPEN FILE
+        # ---------------------------------------
 
-            if not files:
-                return f'No file found matching "{filename}".'
+        if command.action == "open":
 
             file_open.open(files[0].path)
 
             return (
-                f"📂 Opening file\n\n"
-                f"{files[0].name}\n"
-                f"{files[0].path}"
+                f"📂 Opening File\n\n"
+                f"Name : {files[0].name}\n"
+                f"Path : {files[0].path}"
             )
 
-        # ------------------------
+        # ---------------------------------------
         # FIND FILE
-        # ------------------------
+        # ---------------------------------------
 
-        if "find" in text or "search" in text:
+        if command.action in ["find", "search"]:
 
-            filename = (
-                text.replace("find", "")
-                .replace("search", "")
-                .replace("file", "")
-                .strip()
+            response = (
+                "📁 Matching Files\n\n"
             )
 
-            db = SessionLocal()
-
-            try:
-
-                files = file_repository.search(db, filename)
-
-            finally:
-
-                db.close()
-
-            if not files:
-                return f'No file found matching "{filename}".'
-
-            response = "📁 Matching Files\n\n"
-
-            for i, file in enumerate(files[:10], start=1):
+            for index, file in enumerate(
+                files[:10],
+                start=1,
+            ):
 
                 response += (
-                    f"{i}. {file.name}\n"
+                    f"{index}. {file.name}\n"
                     f"   {file.path}\n\n"
                 )
 

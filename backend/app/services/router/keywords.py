@@ -1,15 +1,3 @@
-APPLICATION_KEYWORDS = [
-
-    "open",
-
-    "launch",
-
-    "start",
-
-    "run",
-
-]
-
 SYSTEM_KEYWORDS = [
 
     "shutdown",
@@ -80,16 +68,32 @@ FILE_KEYWORDS = [
 
 WEB_KEYWORDS = [
 
-    "website",
-
-    "browser",
-
     "google",
 
     "youtube",
 
     "github",
 
+    "gmail",
+
+    "linkedin",
+
+    "reddit",
+
+    "stackoverflow",
+
+    "browser",
+
+    "website",
+
+    "search google",
+
+    "search youtube",
+
     "open url",
+
+    "http",
+
+    "https",
 
 ]

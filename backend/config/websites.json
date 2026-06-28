@@ -1,0 +1,65 @@
+{
+    "google": {
+        "url": "https://www.google.com",
+        "aliases": [
+            "google",
+            "g"
+        ]
+    },
+
+    "youtube": {
+        "url": "https://www.youtube.com",
+        "aliases": [
+            "youtube",
+            "yt"
+        ]
+    },
+
+    "github": {
+        "url": "https://github.com",
+        "aliases": [
+            "github",
+            "gh"
+        ]
+    },
+
+    "chatgpt": {
+        "url": "https://chat.openai.com",
+        "aliases": [
+            "chatgpt",
+            "gpt",
+            "openai"
+        ]
+    },
+
+    "gmail": {
+        "url": "https://mail.google.com",
+        "aliases": [
+            "gmail",
+            "mail"
+        ]
+    },
+
+    "linkedin": {
+        "url": "https://www.linkedin.com",
+        "aliases": [
+            "linkedin"
+        ]
+    },
+
+    "reddit": {
+        "url": "https://www.reddit.com",
+        "aliases": [
+            "reddit"
+        ]
+    },
+
+    "stackoverflow": {
+        "url": "https://stackoverflow.com",
+        "aliases": [
+            "stackoverflow",
+            "stack overflow",
+            "so"
+        ]
+    }
+}
