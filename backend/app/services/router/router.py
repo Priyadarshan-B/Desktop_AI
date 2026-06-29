@@ -1,5 +1,5 @@
 from .intent import Intent
-from .keywords import SYSTEM_KEYWORDS, FILE_KEYWORDS
+from .keywords import SYSTEM_KEYWORDS, FILE_KEYWORDS, WINDOW_KEYWORDS
 
 from app.services.applications.application_registry import application_registry
 from app.services.browser.browser_registry import browser_registry
@@ -30,6 +30,9 @@ class IntentRouter:
         if any(word in text for word in FILE_KEYWORDS):
 
             return Intent.FILE
+        if any(word in text for word in WINDOW_KEYWORDS):
+
+            return Intent.WINDOW
 
         return Intent.AI
 

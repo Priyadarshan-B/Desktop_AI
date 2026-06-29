@@ -97,3 +97,14 @@ WEB_KEYWORDS = [
     "https",
 
 ]
+
+WINDOW_KEYWORDS = [
+
+    "minimize",
+    "maximize",
+    "restore",
+    "switch",
+    "focus",
+    "close",
+
+]

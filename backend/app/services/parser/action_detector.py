@@ -28,6 +28,12 @@ class ActionDetector:
         "close": "close",
         "stop": "stop",
 
+        "minimize": "minimize",
+        "maximize": "maximize",
+        "restore": "restore",
+        "switch": "switch",
+        "focus": "switch",
+
     }
 
     def detect(self, text: str):
