@@ -1,34 +1,24 @@
 from .command_registry import command_registry
-from app.services.router.intent import Intent
 
 from app.services.applications.application_service import application_service
+from app.services.browser.browser_service import browser_service
 from app.services.system.system_service import system_service
 from app.services.files.file_service import file_service
-from app.services.browser.browser_service import browser_service
 from app.services.windows.window_service import window_service
+from app.services.process.process_service import process_service
+from app.services.clipboard.clipboard_service import clipboard_service
+from app.services.screenshot.screenshot_service import screenshot_service
+from app.services.ocr.ocr_service import ocr_service
+from app.services.vision.vision_service import vision_service
 
 
-command_registry.register(
-    Intent.APPLICATION.value,
-    application_service,
-)
-
-command_registry.register(
-    Intent.SYSTEM.value,
-    system_service,
-)
-
-command_registry.register(
-    Intent.FILE.value,
-    file_service,
-)
-
-command_registry.register(
-    Intent.WEB.value,
-    browser_service,
-)
-
-command_registry.register(
-    Intent.WINDOW.value,
-    window_service,
-)
+command_registry.register("application", application_service)
+command_registry.register("browser", browser_service)
+command_registry.register("system", system_service)
+command_registry.register("file", file_service)
+command_registry.register("window", window_service)
+command_registry.register("process", process_service)
+command_registry.register("clipboard", clipboard_service)
+command_registry.register("screenshot", screenshot_service)
+command_registry.register("ocr", ocr_service)
+command_registry.register("vision", vision_service)

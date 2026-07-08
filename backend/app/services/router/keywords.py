@@ -108,3 +108,14 @@ WINDOW_KEYWORDS = [
     "close",
 
 ]
+
+PROCESS_KEYWORDS = [
+
+    "kill",
+    "terminate",
+    "end",
+    "process",
+    "processes",
+    "running applications",
+    "running processes",
+]

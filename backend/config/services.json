@@ -1,0 +1,91 @@
+{
+    "process": {
+        "intent": "process",
+        "aliases": [
+            "process",
+            "processes",
+            "running applications",
+            "running processes",
+            "tasks"
+        ]
+    },
+
+    "window": {
+        "intent": "window",
+        "aliases": [
+            "window",
+            "windows",
+            "minimize",
+            "maximize",
+            "restore"
+        ]
+    },
+
+    "clipboard": {
+        "intent": "clipboard",
+        "aliases": [
+            "clipboard",
+            "copy",
+            "paste",
+            "copied"
+        ]
+    },
+
+    "volume": {
+        "intent": "volume",
+        "aliases": [
+            "volume",
+            "sound",
+            "mute",
+            "unmute"
+        ]
+    },
+
+    "brightness": {
+        "intent": "brightness",
+        "aliases": [
+            "brightness",
+            "display",
+            "screen",
+            "dim"
+        ]
+    },
+
+    "screenshot": {
+        "intent": "screenshot",
+        "aliases": [
+            "screenshot",
+            "screen",
+            "capture",
+            "snapshot",
+            "screen capture",
+            "capture screen",
+            "take screenshot"
+        ]
+    },
+    "ocr": {
+        "intent": "ocr",
+        "aliases": [
+            "read screen",
+            "read screenshot",
+            "extract text",
+            "ocr",
+            "scan text",
+            "read image",
+            "screen text"
+        ]
+    },
+    "vision": {
+        "intent": "vision",
+        "aliases": [
+            "what is on my screen",
+            "read my screen",
+            "what error is on my screen",
+            "explain this screen",
+            "explain this code",
+            "summarize this pdf",
+            "analyze screen"
+        ]
+    }
+
+}

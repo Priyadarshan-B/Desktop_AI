@@ -1,5 +1,3 @@
-from .router import intent_router
-
 from app.services.registry.command_registry import command_registry
 
 import app.services.registry.register_services
@@ -10,20 +8,17 @@ class Dispatcher:
     def dispatch(self, command):
 
         # ---------------------------------------
-        # Use intent resolved by the pipeline
+        # Intent must already be resolved
+        # by the Pipeline
         # ---------------------------------------
 
-        if command.intent:
+        intent = command.intent
 
-            intent = command.intent
+        if not intent:
 
-        else:
+            print("Dispatcher: No intent detected.")
 
-            intent = intent_router.classify(
-                command.normalized
-            ).value
-
-            command.intent = intent
+            return None
 
         print(f"Detected Intent : {intent}")
 
@@ -31,17 +26,17 @@ class Dispatcher:
 
         print(f"Service : {service}")
 
-        if service:
+        if not service:
 
-            result = service.handle(command)
+            print(f"No service registered for intent '{intent}'.")
 
-            print(f"Service Result : {result}")
+            return None
 
-            return result
+        result = service.handle(command)
 
-        print("No service found.")
+        print(f"Service Result : {result}")
 
-        return None
+        return result
 
 
 dispatcher = Dispatcher()

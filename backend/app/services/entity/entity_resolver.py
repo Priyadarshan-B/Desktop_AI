@@ -1,5 +1,6 @@
 from app.config import APPLICATIONS
 from app.config import WEBSITES
+from app.config import SERVICES
 
 from .fuzzy_matcher import fuzzy_matcher
 from .rule_engine import rule_engine
@@ -97,6 +98,35 @@ class EntityResolver:
                     "name": name,
                     "data": site,
                 }
+        # =====================================
+        # SERVICES
+        # =====================================
+
+        for name, service in SERVICES.items():
+
+            if target == name:
+
+                return {
+
+                    "intent": service["intent"],
+
+                    "name": name,
+
+                    "data": service,
+
+                }
+
+            if target in service["aliases"]:
+
+                return {
+
+                    "intent": service["intent"],
+
+                    "name": name,
+
+                    "data": service,
+
+                }
 
         return None
 
@@ -135,6 +165,20 @@ class EntityResolver:
                 candidates[alias] = (
                     "browser",
                     site,
+                    name,
+                )
+        for name, service in SERVICES.items():
+
+            candidates[name] = (
+                service["intent"],
+                service,
+            )
+
+            for alias in service["aliases"]:
+
+                candidates[alias] = (
+                    service["intent"],
+                    service,
                     name,
                 )
 
@@ -204,6 +248,17 @@ class EntityResolver:
                 "name": entity,
 
                 "data": WEBSITES[entity],
+
+            }
+        if entity in SERVICES:
+
+            return {
+
+                "intent": SERVICES[entity]["intent"],
+
+                "name": entity,
+
+                "data": SERVICES[entity],
 
             }
 

@@ -28,3 +28,7 @@ APPLICATIONS = load_json(
 WEBSITES = load_json(
     "websites.json"
 )
+
+SERVICES = load_json(
+    "services.json"
+)

@@ -34,6 +34,21 @@ class ActionDetector:
         "switch": "switch",
         "focus": "switch",
 
+        "kill": "kill",
+        "terminate": "kill",
+        "end": "kill",
+
+        "list": "list",
+        "show": "list",
+
+        "copy": "copy",
+        "paste": "show",
+        "clipboard": "show",
+        "show": "show",
+        "clear": "clear",
+
+        "capture": "capture",
+        "screenshot": "capture",
     }
 
     def detect(self, text: str):

@@ -5,9 +5,9 @@ class RuleEngine:
 
     RULES = {
 
-        # ------------------------------------
+        # ==================================================
         # Applications
-        # ------------------------------------
+        # ==================================================
 
         "vscode": [
 
@@ -48,9 +48,9 @@ class RuleEngine:
 
         ],
 
-        # ------------------------------------
+        # ==================================================
         # Websites
-        # ------------------------------------
+        # ==================================================
 
         "youtube": [
 
@@ -79,9 +79,96 @@ class RuleEngine:
 
         ],
 
+        # ==================================================
+        # Services / Modules
+        # ==================================================
+
+        "process": [
+
+            "process",
+            "processes",
+            "task",
+            "tasks",
+            "running",
+            "application",
+            "applications",
+
+        ],
+
+        "window": [
+
+            "window",
+            "windows",
+            "minimize",
+            "maximize",
+            "restore",
+            "focus",
+            "switch",
+
+        ],
+
+        "clipboard": [
+
+            "clipboard",
+            "copy",
+            "paste",
+
+        ],
+
+        "volume": [
+
+            "volume",
+            "mute",
+            "unmute",
+            "sound",
+            "speaker",
+            "audio",
+
+        ],
+
+        "brightness": [
+
+            "brightness",
+            "screen",
+            "display",
+            "dim",
+
+        ],
+
+        "screenshot": [
+
+            "screenshot",
+            "capture",
+            "screen capture",
+            "snapshot",
+        ],
+        "ocr": [
+            "ocr",
+            "read",
+            "extract",
+            "text",
+            "screen text",
+            "read screen",
+            "scan",
+        ],
+        "vision": [
+
+            "screen",
+            "error",
+            "explain",
+            "analyze",
+            "analyse",
+            "summary",
+            "summarize",
+            "read screen",
+        ],
+
     }
 
-    def resolve(self, text: str):
+    def resolve(
+        self,
+        text: str,
+    ):
 
         text = text.lower()
 
