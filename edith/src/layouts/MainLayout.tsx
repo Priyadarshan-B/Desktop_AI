@@ -1,25 +1,35 @@
 import Sidebar from "../components/Sidebar/Sidebar";
-import Header from "../components/Header/Header";
-import ChatWindow from "../components/Chat/ChatWindow";
+import StatusBar from "../components/Status/StatusBar";
+import Home from "../pages/Home";
+import VoiceOrb from "../components/Voice/VoiceOrb";
+import Background from "../components/Background/Background";
 
 export default function MainLayout() {
+  return (
+    <div className="relative flex h-screen overflow-hidden bg-[#050608] text-white">
 
-    return (
+      <Background />
 
-        <div className="flex h-screen bg-zinc-950 text-white">
+      <div className="relative z-10 flex w-full">
 
-            <Sidebar />
+        <Sidebar />
 
-            <div className="flex flex-col flex-1">
+        <div className="flex flex-1 flex-col">
 
-                <Header />
+          <div className="p-6">
+            <StatusBar />
+          </div>
 
-                <ChatWindow />
-
-            </div>
+          <div className="flex-1 px-6 pb-6">
+            <Home />
+          </div>
 
         </div>
 
-    );
+      </div>
 
+      <VoiceOrb />
+
+    </div>
+  );
 }
