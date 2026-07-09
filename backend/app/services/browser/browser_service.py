@@ -1,89 +1,129 @@
 import webbrowser
 from urllib.parse import quote
 
+from app.core.execution.service import Service
 
-class BrowserService:
 
-    def handle(self, command):
+class BrowserService(Service):
+
+    def execute(
+        self,
+        operation,
+        target=None,
+        entity=None,
+        parameters=None,
+        command=None,
+    ):
 
         print("\n========== Browser Service ==========")
-        print(f"Action : {command.action}")
-        print(f"Target : {command.target}")
+        print(f"Operation : {operation}")
+        print(f"Target    : {target}")
+
+        parameters = parameters or {}
 
         # ---------------------------------------
         # OPEN WEBSITE
         # ---------------------------------------
 
-        if command.action == "open":
+        if operation == "open":
 
-            if command.entity:
+            if entity:
 
-                url = command.entity["url"]
+                url = entity.get("url")
 
-                print(f"Opening : {url}")
+                if url:
 
-                webbrowser.open(url)
+                    print(f"Opening : {url}")
 
-                return f"Opening {command.target.title()}."
+                    webbrowser.open(url)
 
-            # Fallback for direct URLs
-            target = command.target or ""
+                    return f"Opening {target.title()}."
 
-            if target.startswith("http"):
+            if target:
 
-                webbrowser.open(target)
+                if target.startswith("http"):
 
-                return f"Opening {target}."
+                    webbrowser.open(target)
 
-            if "." in target:
+                    return f"Opening {target}."
 
-                url = f"https://{target}"
+                if "." in target:
 
-                webbrowser.open(url)
+                    url = f"https://{target}"
 
-                return f"Opening {target}."
+                    webbrowser.open(url)
+
+                    return f"Opening {target}."
 
             return "Website not found."
 
         # ---------------------------------------
-        # GOOGLE SEARCH
+        # SEARCH
         # ---------------------------------------
 
-        if command.action == "search":
+        if operation == "search":
 
-            provider = command.target or "google"
+            provider = target or "google"
 
-            query = command.query
+            query = None
+
+            if command:
+
+                query = command.query
+
+            if not query:
+
+                query = parameters.get("query")
 
             if not query:
 
                 return "Please provide something to search."
 
-            if provider == "google":
+            providers = {
 
-                url = (
-                    "https://www.google.com/search?q="
-                    f"{quote(query)}"
+                "google":
+                    "https://www.google.com/search?q={}",
+
+                "youtube":
+                    "https://www.youtube.com/results?search_query={}",
+
+                "github":
+                    "https://github.com/search?q={}",
+
+                "gmail":
+                    "https://mail.google.com/",
+
+            }
+
+            if provider == "gmail":
+
+                webbrowser.open(providers["gmail"])
+
+                return "Opening Gmail."
+
+            url = providers.get(provider)
+
+            if not url:
+
+                return f"Unknown search provider '{provider}'."
+
+            webbrowser.open(
+
+                url.format(
+
+                    quote(query)
+
                 )
 
-                print(f"Google Search : {query}")
+            )
 
-                webbrowser.open(url)
+            return (
 
-                return f"Searching Google for '{query}'."
+                f"Searching {provider.title()} "
 
-            if provider == "youtube":
+                f"for '{query}'."
 
-                url = (
-                    "https://www.youtube.com/results?"
-                    f"search_query={quote(query)}"
-                )
-
-                print(f"YouTube Search : {query}")
-
-                webbrowser.open(url)
-
-                return f"Searching YouTube for '{query}'."
+            )
 
         return None
 

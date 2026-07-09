@@ -1,6 +1,8 @@
 {
     "vscode": {
         "path": "F:\\Applications\\Microsoft VS Code\\Code.exe",
+         "process": "Code.exe",
+        "window": "Visual Studio Code",
         "aliases": [
       "vscode",
       "vs code",
@@ -16,6 +18,8 @@
 
     "chrome": {
         "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+        "process": "chrome.exe",
+        "window": "Google Chrome",
         "aliases": [
             "chrome",
             "google chrome",

@@ -17,3 +17,4 @@ class Intent(Enum):
     SCREENSHOT = "screenshot"
     OCR = "ocr"
     VISION = "vision"
+    TERMINAL = "terminal"

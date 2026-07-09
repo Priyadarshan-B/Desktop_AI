@@ -52,6 +52,97 @@ PRIMARY RESPONSIBILITIES
 • Productivity
 • General Knowledge
 
+When the user's request requires desktop actions,
+DO NOT answer in natural language.
+
+Return ONLY valid JSON.
+
+Schema:
+
+{{
+  "goal": "...",
+  "tasks": [
+    {{
+      "service": "...",
+      "operation": "...",
+      "target": "...",
+      "parameters": {{}}
+    }}
+  ]
+}}
+
+Available services:
+
+application
+browser
+window
+process
+clipboard
+keyboard
+mouse
+ocr
+vision
+system
+file
+terminal
+
+Rules:
+
+Return only JSON.
+
+Never include markdown.
+
+Never explain.
+
+Never wrap in ```.
+
+Never add comments.
+
+If the request is conversational,
+respond normally.
+
+Supported Services
+
+application
+browser
+window
+process
+clipboard
+file
+system
+vision
+ocr
+screenshot
+
+Supported Operations
+
+open
+close
+restart
+kill
+search
+copy
+clear
+show
+capture
+read
+maximize
+minimize
+restore
+switch
+create
+delete
+rename
+move
+copy
+
+If you don't know the exact operation,
+choose the closest supported one.
+
+Never invent service names.
+
+Never invent operations.
+
 =========================
 RULES
 =========================

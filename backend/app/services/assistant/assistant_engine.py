@@ -1,7 +1,12 @@
 from app.services.parser.command_parser import command_parser
 from app.services.pipeline.pipeline import command_pipeline
+
+from app.services.context.context_manager import context_manager
+
 from app.services.planner.planner import planner
 from app.services.planner.executor import executor
+
+from app.services.compiler.command_compiler import command_compiler
 
 from app.services.ai.prompt_builder import build_prompt
 from app.services.ai.gemini import ask_gemini
@@ -15,50 +20,68 @@ class AssistantEngine:
         history: list,
     ):
 
-        # -------------------------
-        # Parse
-        # -------------------------
+        # ---------------------------------------
+        # Native Command
+        # ---------------------------------------
 
         command = command_parser.parse(message)
 
-        # -------------------------
-        # Pipeline
-        # -------------------------
-
         command = command_pipeline.process(command)
 
-        # -------------------------
-        # Context
-        # -------------------------
+        command = context_manager.resolve(command)
 
         command.parameters["history"] = history
 
-        # -------------------------
-        # Planner
-        # -------------------------
-
         plan = planner.create_plan(command)
-
-        # -------------------------
-        # Execute
-        # -------------------------
 
         result = executor.execute(plan)
 
         if result:
 
+            context_manager.remember(command)
+
             return result
 
-        # -------------------------
-        # AI Chat
-        # -------------------------
+        # ---------------------------------------
+        # AI Planning
+        # ---------------------------------------
 
         prompt = build_prompt(
             history,
             message,
         )
 
-        return ask_gemini(prompt)
+        response = ask_gemini(prompt)
+
+        commands = command_compiler.compile(response)
+
+        if not commands:
+
+            return response
+
+        results = []
+
+        for command in commands:
+
+            command = command_pipeline.process(command)
+
+            command = context_manager.resolve(command)
+
+            plan = planner.create_plan(command)
+
+            result = executor.execute(plan)
+
+            if result:
+
+                context_manager.remember(command)
+
+                results.append(result)
+
+        if results:
+
+            return "\n\n".join(results)
+
+        return response
 
 
 assistant_engine = AssistantEngine()

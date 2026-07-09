@@ -119,3 +119,18 @@ PROCESS_KEYWORDS = [
     "running applications",
     "running processes",
 ]
+TERMINAL_KEYWORDS = {
+
+    "terminal",
+
+    "cmd",
+
+    "command prompt",
+
+    "powershell",
+
+    "console",
+
+    "shell",
+
+}

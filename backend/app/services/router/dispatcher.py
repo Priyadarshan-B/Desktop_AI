@@ -7,11 +7,6 @@ class Dispatcher:
 
     def dispatch(self, command):
 
-        # ---------------------------------------
-        # Intent must already be resolved
-        # by the Pipeline
-        # ---------------------------------------
-
         intent = command.intent
 
         if not intent:
@@ -32,7 +27,25 @@ class Dispatcher:
 
             return None
 
-        result = service.handle(command)
+        # Production Interface
+        if hasattr(service, "execute"):
+
+            result = service.execute(
+                operation=command.action,
+                target=command.target,
+                entity=command.entity,
+                parameters=command.parameters,
+                command=command,
+            )
+
+        elif hasattr(service, "handle"):
+
+            # Compatibility with services not yet migrated
+            result = service.handle(command)
+
+        else:
+
+            result = None
 
         print(f"Service Result : {result}")
 

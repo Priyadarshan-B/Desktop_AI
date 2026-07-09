@@ -86,21 +86,20 @@ class ProcessManager:
         return apps
 
     def kill(
-
         self,
-
         name: str,
-
     ):
 
-        name = name.lower()
+        name = name.lower().strip()
+
+        if not name.endswith(".exe"):
+
+            name += ".exe"
 
         killed = 0
 
         for process in psutil.process_iter(
-
             ["pid", "name"]
-
         ):
 
             try:
@@ -110,7 +109,9 @@ class ProcessManager:
                 if not process_name:
                     continue
 
-                if name in process_name.lower():
+                process_name = process_name.lower()
+
+                if process_name == name:
 
                     process.kill()
 
@@ -119,14 +120,18 @@ class ProcessManager:
             except (
 
                 psutil.NoSuchProcess,
-
                 psutil.AccessDenied,
+                psutil.ZombieProcess,
 
             ):
 
                 continue
 
-        return killed
+        if killed:
+
+            return f"Closed {killed} process(es)."
+
+        return f"No running process found for '{name}'."
 
 
 process_manager = ProcessManager()

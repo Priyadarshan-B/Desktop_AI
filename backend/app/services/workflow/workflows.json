@@ -1,0 +1,22 @@
+{
+    "search_google": [
+        {
+            "action": "google",
+            "query": "{query}"
+        }
+    ],
+
+    "search_youtube": [
+        {
+            "action": "youtube",
+            "query": "{query}"
+        }
+    ],
+
+    "search_github": [
+        {
+            "action": "github",
+            "query": "{query}"
+        }
+    ]
+}

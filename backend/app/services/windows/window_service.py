@@ -1,55 +1,53 @@
+from app.core.execution.service import Service
 from .window_manager import window_manager
 
 
-class WindowService:
+class WindowService(Service):
 
-    def handle(self, command):
+    def execute(
+        self,
+        operation,
+        target=None,
+        entity=None,
+        parameters=None,
+        command=None,
+    ):
 
         print("\n========== Window Service ==========")
-        print(command)
-
-        action = command.action
-        target = command.target
+        print(f"Operation : {operation}")
+        print(f"Target    : {target}")
 
         if not target:
-            return "No application specified."
 
-        if action == "minimize":
+            return "No window specified."
 
-            if window_manager.minimize(target):
-                return f"Minimized {target.title()}."
+        operations = {
 
-            return f"Window '{target}' not found."
+            "switch": window_manager.activate,
+            "activate": window_manager.activate,
+            "focus": window_manager.activate,
 
-        if action == "maximize":
+            "minimize": window_manager.minimize,
+            "maximize": window_manager.maximize,
+            "restore": window_manager.restore,
+            "close": window_manager.close,
 
-            if window_manager.maximize(target):
-                return f"Maximized {target.title()}."
+        }
 
-            return f"Window '{target}' not found."
+        func = operations.get(operation)
 
-        if action == "restore":
+        if not func:
 
-            if window_manager.restore(target):
-                return f"Restored {target.title()}."
+            return f"Unsupported operation '{operation}'."
 
-            return f"Window '{target}' not found."
+        if func(target):
 
-        if action == "switch":
+            return (
+                f"{operation.title()} successful "
+                f"for '{target}'."
+            )
 
-            if window_manager.activate(target):
-                return f"Switched to {target.title()}."
-
-            return f"Window '{target}' not found."
-
-        if action == "close":
-
-            if window_manager.close(target):
-                return f"Closed {target.title()}."
-
-            return f"Window '{target}' not found."
-
-        return None
+        return f"Window '{target}' not found."
 
 
 window_service = WindowService()

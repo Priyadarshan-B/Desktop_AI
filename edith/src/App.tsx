@@ -1,8 +1,6 @@
-import Home from "./pages/Home";
-import "./index.css";
+import MainLayout from "./layouts/MainLayout";
+import "./App.css";
 
-function App() {
-  return <Home />;
+export default function App() {
+  return <MainLayout />;
 }
-
-export default App;

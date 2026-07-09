@@ -1,50 +1,54 @@
+from app.core.execution.service import Service
 from .process_manager import process_manager
 
 
-class ProcessService:
+class ProcessService(Service):
 
-
-    def handle(self, command):
+    def execute(
+        self,
+        operation,
+        target=None,
+        entity=None,
+        parameters=None,
+        command=None,
+    ):
 
         print("\n========== Process Service ==========")
-        print(command)
-        print(f"Action : {command.action}")
-        print(f"Target : {command.target}")
-        print(f"Intent : {command.intent}")
-
-        action = command.action
-        target = command.target
+        print(f"Operation : {operation}")
+        print(f"Target    : {target}")
 
         # -------------------------------------
-        # Show Running Applications
+        # List Running Processes
         # -------------------------------------
 
-        if action == "list":
+        if operation == "list":
 
             apps = process_manager.running()
 
-            response = "Running Applications\n\n"
+            if not apps:
+
+                return "No running processes found."
+
+            response = ["Running Applications", ""]
 
             for i, app in enumerate(apps[:50], start=1):
 
-                response += (
-                    f"{i}. {app['name']} "
-                    f"(PID: {app['pid']})\n"
+                response.append(
+                    f"{i}. {app['name']} (PID: {app['pid']})"
                 )
 
-            return response
+            return "\n".join(response)
 
         # -------------------------------------
         # Kill Process
         # -------------------------------------
 
-        if action in {
+        if operation in {
 
             "kill",
-
             "terminate",
-
             "end",
+            "close",
 
         }:
 
@@ -56,11 +60,17 @@ class ProcessService:
 
             if count == 0:
 
-                return f"No running process found for '{target}'."
+                return (
+                    f"No running process found for '{target}'."
+                )
 
-            return f"Killed {count} process(es) matching '{target}'."
+            return (
+                f"Killed {count} process(es) matching '{target}'."
+            )
 
-        return None
+        # -------------------------------------
+
+        return f"Unsupported operation '{operation}'."
 
 
 process_service = ProcessService()

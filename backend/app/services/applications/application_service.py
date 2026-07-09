@@ -1,52 +1,78 @@
 import os
 import subprocess
 
+from app.services.capabilities.base import Capability
+from app.services.windows.window_manager import window_manager
+from app.services.process.process_manager import process_manager
 
-class ApplicationService:
 
-    def handle(self, command):
+class ApplicationService(Capability):
 
-        print("\n========== Application Service ==========")
-        print(f"Target : {command.target}")
+    def execute(
+        self,
+        operation,
+        **kwargs,
+    ):
 
-        # ---------------------------------------
-        # Entity must already be resolved
-        # ---------------------------------------
+        app = kwargs["entity"]
 
-        if not command.entity:
+        if operation == "open":
 
-            print("No resolved application entity.")
-
-            return None
-
-        path = command.entity["path"]
-
-        print(f"Executable : {path}")
-
-        if path.endswith(".exe"):
+            path = app["path"]
 
             if not os.path.exists(path):
 
-                return (
-                    f"Executable not found:\n\n"
-                    f"{path}"
-                )
-
-        try:
+                return "Executable not found."
 
             subprocess.Popen([path])
 
-            return (
-                f"Opening {command.target.title()}."
-            )
+            return "Application opened."
 
-        except Exception as e:
+        # -------------------------
 
-            return (
-                f"Failed to launch "
-                f"{command.target}.\n\n"
-                f"{e}"
-            )
+        elif operation == "close":
+
+            title = app.get("window")
+
+            if not title:
+
+                return "No window title."
+
+            if window_manager.close(title):
+
+                return "Application closed."
+
+            return "Window not found."
+
+        # -------------------------
+
+        elif operation == "restart":
+
+            title = app.get("window")
+
+            if title:
+
+                window_manager.close(title)
+
+            subprocess.Popen([app["path"]])
+
+            return "Application restarted."
+
+        # -------------------------
+
+        elif operation == "kill":
+
+            process = app.get("process")
+
+            if not process:
+
+                return "No process configured."
+
+            killed = process_manager.kill(process)
+
+            return f"Killed {killed} process(es)."
+
+        return "Unsupported operation."
 
 
 application_service = ApplicationService()

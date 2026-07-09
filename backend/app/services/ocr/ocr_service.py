@@ -1,26 +1,32 @@
-from app.services.screenshot.screenshot_manager import screenshot_manager
+from app.core.execution.service import Service
 from .ocr_manager import ocr_manager
 
 
-class OCRService:
+class OCRService(Service):
 
-    def handle(self, command):
+    def execute(
+        self,
+        operation,
+        target=None,
+        entity=None,
+        parameters=None,
+        command=None,
+    ):
 
         print("\n========== OCR Service ==========")
-        print(command)
+        print(f"Operation : {operation}")
 
-        path = screenshot_manager.capture()
+        if operation == "read":
 
-        text = ocr_manager.read(path)
+            path = target
 
-        if not text.strip():
+            if not path:
 
-            return "No text detected."
+                return "No image provided."
 
-        return (
-            "📖 Screen Text\n\n"
-            f"{text}"
-        )
+            return ocr_manager.read(path)
+
+        return f"Unsupported operation '{operation}'."
 
 
 ocr_service = OCRService()

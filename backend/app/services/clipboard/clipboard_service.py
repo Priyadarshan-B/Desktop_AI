@@ -1,21 +1,33 @@
+from app.core.execution.service import Service
 from .clipboard_manager import clipboard_manager
 
 
-class ClipboardService:
+class ClipboardService(Service):
 
-    def handle(self, command):
+    def execute(
+        self,
+        operation,
+        target=None,
+        entity=None,
+        parameters=None,
+        command=None,
+    ):
 
         print("\n========== Clipboard Service ==========")
-        print(command)
+        print(f"Operation : {operation}")
+        print(f"Target    : {target}")
 
-        action = command.action
-        target = command.target
-
-        # -------------------------------
+        # ---------------------------------------
         # Show Clipboard
-        # -------------------------------
+        # ---------------------------------------
 
-        if action == "show":
+        if operation in {
+
+            "show",
+            "paste",
+            "read",
+
+        }:
 
             text = clipboard_manager.paste()
 
@@ -24,25 +36,25 @@ class ClipboardService:
                 return "Clipboard is empty."
 
             return (
-                "📋 Clipboard\n\n"
+                "Clipboard\n\n"
                 f"{text}"
             )
 
-        # -------------------------------
+        # ---------------------------------------
         # Clear Clipboard
-        # -------------------------------
+        # ---------------------------------------
 
-        if action == "clear":
+        if operation == "clear":
 
             clipboard_manager.clear()
 
             return "Clipboard cleared."
 
-        # -------------------------------
+        # ---------------------------------------
         # Copy Text
-        # -------------------------------
+        # ---------------------------------------
 
-        if action == "copy":
+        if operation == "copy":
 
             if not target:
 
@@ -50,9 +62,11 @@ class ClipboardService:
 
             clipboard_manager.copy(target)
 
-            return f"Copied:\n\n{target}"
+            return "Copied to clipboard."
 
-        return None
+        # ---------------------------------------
+
+        return f"Unsupported operation '{operation}'."
 
 
 clipboard_service = ClipboardService()

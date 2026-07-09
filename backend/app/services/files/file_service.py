@@ -1,29 +1,172 @@
+from pathlib import Path
+import shutil
+
+from app.core.execution.service import Service
+
 from app.database.sqlite import SessionLocal
 from app.repositories.file_repository import file_repository
 
 from .file_open import file_open
 
 
-class FileService:
+class FileService(Service):
 
-    def handle(self, command):
+    def execute(
+        self,
+        operation,
+        target=None,
+        entity=None,
+        parameters=None,
+        command=None,
+    ):
 
         print("\n========== File Service ==========")
-        print(f"Action : {command.action}")
-        print(f"Target : {command.target}")
+        print(f"Operation : {operation}")
+        print(f"Target    : {target}")
 
-        if not command.target:
-            return None
+        parameters = parameters or {}
 
-        filename = command.target
+        # ---------------------------------------
+        # CREATE FILE
+        # ---------------------------------------
+
+        if operation == "create":
+
+            if not target:
+
+                return "No filename supplied."
+
+            path = Path(target)
+
+            path.parent.mkdir(
+                parents=True,
+                exist_ok=True,
+            )
+
+            path.touch(
+                exist_ok=True,
+            )
+
+            return f"Created\n\n{path}"
+
+        # ---------------------------------------
+        # CREATE FOLDER
+        # ---------------------------------------
+
+        if operation == "mkdir":
+
+            Path(target).mkdir(
+
+                parents=True,
+
+                exist_ok=True,
+
+            )
+
+            return f"Folder created.\n\n{target}"
+
+        # ---------------------------------------
+        # DELETE
+        # ---------------------------------------
+
+        if operation == "delete":
+
+            path = Path(target)
+
+            if not path.exists():
+
+                return "File not found."
+
+            if path.is_dir():
+
+                shutil.rmtree(path)
+
+            else:
+
+                path.unlink()
+
+            return "Deleted successfully."
+
+        # ---------------------------------------
+        # RENAME
+        # ---------------------------------------
+
+        if operation == "rename":
+
+            source = Path(target)
+
+            new_name = parameters.get("new_name")
+
+            if not new_name:
+
+                return "New name missing."
+
+            source.rename(
+
+                source.with_name(new_name)
+
+            )
+
+            return "Renamed."
+
+        # ---------------------------------------
+        # MOVE
+        # ---------------------------------------
+
+        if operation == "move":
+
+            destination = parameters.get(
+
+                "destination"
+
+            )
+
+            shutil.move(
+
+                target,
+
+                destination,
+
+            )
+
+            return "Moved."
+
+        # ---------------------------------------
+        # COPY
+        # ---------------------------------------
+
+        if operation == "copy":
+
+            destination = parameters.get(
+
+                "destination"
+
+            )
+
+            shutil.copy2(
+
+                target,
+
+                destination,
+
+            )
+
+            return "Copied."
+
+        # ---------------------------------------
+        # SEARCH DATABASE
+        # ---------------------------------------
 
         db = SessionLocal()
 
         try:
 
             files = file_repository.search(
+
                 db,
-                filename,
+
+                target,
+
             )
 
         finally:
@@ -32,45 +175,63 @@ class FileService:
 
         if not files:
 
-            return f'No file found matching "{filename}".'
+            return f'No file found matching "{target}".'
 
         # ---------------------------------------
-        # OPEN FILE
+        # OPEN
         # ---------------------------------------
 
-        if command.action == "open":
+        if operation == "open":
 
-            file_open.open(files[0].path)
+            file_open.open(
+
+                files[0].path
+
+            )
 
             return (
-                f"📂 Opening File\n\n"
-                f"Name : {files[0].name}\n"
-                f"Path : {files[0].path}"
+
+                f"Opening\n\n"
+
+                f"{files[0].path}"
+
             )
 
         # ---------------------------------------
-        # FIND FILE
+        # FIND
         # ---------------------------------------
 
-        if command.action in ["find", "search"]:
+        if operation in {
 
-            response = (
-                "📁 Matching Files\n\n"
-            )
+            "find",
 
-            for index, file in enumerate(
+            "search",
+
+            "list",
+
+        }:
+
+            response = []
+
+            for i, file in enumerate(
+
                 files[:10],
+
                 start=1,
+
             ):
 
-                response += (
-                    f"{index}. {file.name}\n"
-                    f"   {file.path}\n\n"
+                response.append(
+
+                    f"{i}. {file.name}\n"
+
+                    f"   {file.path}"
+
                 )
 
-            return response
+            return "\n\n".join(response)
 
-        return None
+        return f"Unsupported operation '{operation}'."
 
 
 file_service = FileService()
