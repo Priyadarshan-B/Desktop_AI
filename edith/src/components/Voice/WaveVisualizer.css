@@ -1,0 +1,30 @@
+.wave-visualizer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  overflow: hidden;
+}
+
+.wave-bar {
+  width: 4px;
+  min-height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to top,
+    rgba(0, 255, 255, 0.35),
+    rgba(0, 255, 255, 1)
+  );
+
+  transition:
+    height 60ms linear,
+    background 200ms ease;
+
+  box-shadow:
+    0 0 6px rgba(0, 255, 255, 0.35),
+    0 0 16px rgba(0, 255, 255, 0.25);
+}
+
+.wave-bar:hover {
+  background: #7efcff;
+}

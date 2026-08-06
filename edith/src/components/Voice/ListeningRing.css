@@ -1,0 +1,53 @@
+.listening-ring {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.08s linear;
+}
+
+.ring-content {
+  position: relative;
+  z-index: 5;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 255, 255, 0.45);
+  opacity: 0;
+}
+
+.listening-ring.active .ring {
+  opacity: 1;
+}
+
+.ring-1 {
+  animation: pulseRing 2s linear infinite;
+}
+
+.ring-2 {
+  animation: pulseRing 2s linear infinite 0.45s;
+}
+
+.ring-3 {
+  animation: pulseRing 2s linear infinite 0.9s;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.75;
+  }
+
+  70% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
