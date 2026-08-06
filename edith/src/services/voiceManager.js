@@ -3,6 +3,7 @@ import voiceService from "./voiceService";
 import audioPlayer from "./audioPlayer";
 
 import useVoiceStore from "../stores/voiceStore";
+import ttsService from "./ttsService";
 
 class VoiceManager {
   constructor() {
@@ -79,9 +80,14 @@ class VoiceManager {
 
       store.setStatus("executing");
 
-      const speechBlob = await voiceService.textToSpeech(response);
+      ttsService.speak(response);
 
-      await audioPlayer.play(speechBlob);
+      store.setStatus("speaking");
+
+      window.speechSynthesis.onend = () => {
+        store.setStatus("idle");
+      };
+      
     } catch (error) {
       console.error("VoiceManager:", error);
 

@@ -1,21 +1,29 @@
 import api from "./axios";
 
-export async function getSessions() {
-
-    const response = await api.get("/sessions");
-
-    return response.data;
-
+export interface Session {
+  id: number;
+  title: string;
 }
 
-export async function getMessages(sessionId:number){
+export async function getSessions(): Promise<Session[]> {
+  const { data } = await api.get("/sessions");
+  return data;
+}
 
-    const response = await api.get(
+export async function getSessionMessages(sessionId: number) {
+  const { data } = await api.get(`/chat/${sessionId}`);
+  return data;
+}
 
-        `/chat/${sessionId}`
+export async function deleteSession(sessionId: number) {
+  const { data } = await api.delete(`/sessions/${sessionId}`);
+  return data;
+}
 
-    );
+export async function renameSession(sessionId: number, title: string) {
+  const { data } = await api.put(`/sessions/${sessionId}`, {
+    title,
+  });
 
-    return response.data;
-
+  return data;
 }

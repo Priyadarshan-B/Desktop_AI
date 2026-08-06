@@ -1,25 +1,21 @@
-const API = "http://127.0.0.1:8000";
+import api from "./axios";
 
 export async function openVSCode() {
-
-    return await fetch(`${API}/system/vscode`);
-
+  const { data } = await api.post("/system/vscode");
+  return data;
 }
 
 export async function openExplorer() {
-
-    return await fetch(`${API}/system/explorer`);
-
+  const { data } = await api.post("/system/explorer");
+  return data;
 }
 
 export async function openCMD() {
-
-    return await fetch(`${API}/system/cmd`);
-
+  const { data } = await api.post("/system/cmd");
+  return data;
 }
 
 export async function openPowerShell() {
-
-    return await fetch(`${API}/system/powershell`);
-
+  const { data } = await api.post("/system/powershell");
+  return data;
 }

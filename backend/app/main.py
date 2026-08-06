@@ -12,6 +12,8 @@ from app.api.routes.chat import router as chat_router
 from app.api.routes.session import router as session_router
 from app.api.routes.system import router as system_router
 from app.api.routes.files import router as files_router
+from app.api.routes.voice import router as voice_router
+from app.api.routes.status import router as status_router
 
 Base.metadata.create_all(bind=engine)
 
@@ -39,6 +41,8 @@ app.include_router(chat_router)
 app.include_router(session_router)
 app.include_router(system_router)
 app.include_router(files_router)
+app.include_router(voice_router)
+app.include_router(status_router)
 
 @app.get("/")
 def home():

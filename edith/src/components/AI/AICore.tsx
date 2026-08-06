@@ -1,96 +1,132 @@
-import { Canvas, useFrame } from "@react-three/fiber";
-import {
-  Sphere,
-  Sparkles,
-  MeshTransmissionMaterial,
-  OrbitControls,
-} from "@react-three/drei";
-import { EffectComposer, Bloom } from "@react-three/postprocessing";
-import { motion } from "framer-motion";
-import { useRef } from "react";
-import * as THREE from "three";
+// import { Canvas, useFrame } from "@react-three/fiber";
+// import {
+//   Sphere,
+//   Sparkles,
+//   MeshTransmissionMaterial,
+// } from "@react-three/drei";
+// import { Bloom, EffectComposer } from "@react-three/postprocessing";
+// import { motion } from "framer-motion";
+// import { useRef } from "react";
+// import * as THREE from "three";
 
-function Core() {
-  const ref = useRef<THREE.Mesh>(null!);
+// import { useChatStore } from "../../stores/chatStore";
+// import useVoiceStore from "../../stores/voiceStore";
 
-  useFrame((state, delta) => {
-    ref.current.rotation.y += delta * 0.35;
-    ref.current.rotation.x += delta * 0.1;
+// function Core() {
+//   const mesh = useRef<THREE.Mesh>(null!);
 
-    const scale = 1 + Math.sin(state.clock.elapsedTime * 2) * 0.03;
-    ref.current.scale.set(scale, scale, scale);
-  });
+//   const loading = useChatStore((s) => s.loading);
+//   const status = useVoiceStore((s) => s.status);
+//   const peak = useVoiceStore((s) => s.peak);
 
-  return (
-    <>
-      <Sparkles
-        count={600}
-        size={2.5}
-        scale={8}
-        speed={0.4}
-      />
+//   useFrame((state, delta) => {
+//     if (!mesh.current) return;
 
-      <Sphere ref={ref} args={[0.9, 128, 128]}>
-        <MeshTransmissionMaterial
-          thickness={2}
-          transmission={1}
-          roughness={0}
-          chromaticAberration={0.3}
-          distortion={0.4}
-          distortionScale={0.6}
-          temporalDistortion={0.2}
-          color="#4F8CFF"
-        />
-      </Sphere>
-    </>
-  );
-}
+//     let speed = 0.22;
+//     let pulse = 0.02;
 
-export default function AICore() {
-  return (
-    <motion.div
-      initial={{ opacity: 0, scale: .8 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: .8 }}
-      className="relative h-[560px] w-[560px]"
-    >
-      <Canvas camera={{ position: [0, 0, 4] }}>
+//     if (status === "listening") {
+//       speed = 0.45;
+//       pulse = 0.05 + peak * 0.05;
+//     }
 
-        <ambientLight intensity={1.5} />
+//     if (status === "thinking") {
+//       speed = 0.8;
+//       pulse = 0.04;
+//     }
 
-        <pointLight
-          position={[3, 3, 3]}
-          intensity={40}
-          color="#5B8DEF"
-        />
+//     if (status === "speaking") {
+//       speed = 0.55;
+//       pulse = 0.05;
+//     }
 
-        <pointLight
-          position={[-3, -2, -2]}
-          intensity={10}
-          color="#00D9FF"
-        />
+//     if (loading) {
+//       speed = 1;
+//       pulse = 0.05;
+//     }
 
-        <Core />
+//     mesh.current.rotation.y += delta * speed;
 
-        <OrbitControls
-          autoRotate
-          autoRotateSpeed={0.35}
-          enableZoom={false}
-          enablePan={false}
-        />
+//     const scale =
+//       1 +
+//       Math.sin(state.clock.elapsedTime * 3) *
+//         pulse;
 
-        <EffectComposer>
+//     mesh.current.scale.setScalar(scale);
+//   });
 
-          <Bloom
-            intensity={2}
-            luminanceThreshold={0}
-          />
+//   return (
+//     <>
+//       <Sparkles
+//         count={120}
+//         size={1.2}
+//         scale={3}
+//         speed={0.25}
+//       />
 
-        </EffectComposer>
+//       <Sphere
+//         ref={mesh}
+//         args={[0.65, 96, 96]}
+//       >
+//         <MeshTransmissionMaterial
+//           transmission={1}
+//           thickness={1.6}
+//           roughness={0}
+//           distortion={0.18}
+//           distortionScale={0.25}
+//           temporalDistortion={0.12}
+//           chromaticAberration={0.12}
+//           color="#4FA3FF"
+//         />
+//       </Sphere>
+//     </>
+//   );
+// }
 
-      </Canvas>
+// export default function AICore() {
+//   const loading = useChatStore((s) => s.loading);
 
-      <div className="absolute inset-0 -z-10 rounded-full bg-blue-500/20 blur-[150px]" />
-    </motion.div>
-  );
-}
+//   return (
+//     <motion.div
+//       initial={{
+//         opacity: 0,
+//         scale: .9,
+//       }}
+//       animate={{
+//         opacity: 1,
+//         scale: loading ? 1.02 : 1,
+//       }}
+//       transition={{
+//         duration: .6,
+//       }}
+//       className="relative h-[320px] w-[320px]"
+//     >
+//       <Canvas camera={{ position: [0, 0, 3.2] }}>
+//         <ambientLight intensity={1.2} />
+
+//         <pointLight
+//           position={[2, 2, 2]}
+//           intensity={20}
+//           color="#4FA3FF"
+//         />
+
+//         <pointLight
+//           position={[-2, -2, -2]}
+//           intensity={6}
+//           color="#00D9FF"
+//         />
+
+//         <Core />
+
+//         <EffectComposer>
+//           <Bloom
+//             intensity={loading ? 1.8 : 1.2}
+//             luminanceThreshold={0}
+//           />
+//         </EffectComposer>
+//       </Canvas>
+
+//       <div className="absolute inset-0 -z-10 rounded-full bg-cyan-500/10 blur-[60px]" />
+//     </motion.div>
+//   );
+// }

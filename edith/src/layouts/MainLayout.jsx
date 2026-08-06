@@ -24,7 +24,7 @@ export default function MainLayout() {
         </div>
       </div>
 
-      <VoiceProvider />
+      {/* <VoiceProvider /> */}
     </div>
   );
 }
