@@ -1,47 +1,82 @@
-import { Cpu, Settings } from "lucide-react";
+import {
+  Cpu,
+  MemoryStick,
+  BatteryCharging,
+  Wifi,
+  Clock3,
+  Bot,
+} from "lucide-react";
+import { useEffect, useState } from "react";
+import useSystem from "../../hooks/useSystem";
 
 export default function Header() {
-    return (
-        <header className="h-16 border-b border-zinc-800 bg-zinc-950 flex items-center justify-between px-6">
+  const system = useSystem();
 
-            <div>
+  const [time, setTime] = useState("");
 
-                <h1 className="text-2xl font-bold tracking-wide text-blue-400">
-                    EDITH
-                </h1>
+  useEffect(() => {
+    const update = () =>
+      setTime(
+        new Date().toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+        }),
+      );
 
-                <p className="text-xs text-zinc-500">
-                    Enhanced Desktop Intelligence & Tactical Helper
-                </p>
+    update();
 
-            </div>
+    const timer = setInterval(update, 10000000);
 
-            <div className="flex items-center gap-5">
+    return () => clearInterval(timer);
+  }, []);
 
-                <div className="flex items-center gap-2">
+  return (
+    <header className="flex h-20 items-center justify-between rounded-3xl border border-white/10 bg-[#0A1018]/80 px-8 backdrop-blur-2xl">
+      <div>
+        <h1 className="text-3xl font-bold tracking-wide text-white">EDITH</h1>
 
-                    <span className="h-2 w-2 rounded-full bg-green-500 animate-pulse"></span>
+        <p className="mt-1 text-sm text-slate-400">Even Dead I'm The Hero</p>
+      </div>
 
-                    <span className="text-sm text-zinc-400">
-                        Online
-                    </span>
+      <div className="flex items-center gap-8">
+        <div className="flex items-center gap-2">
+          <Bot size={18} className="text-cyan-400" />
 
-                </div>
+          <span className="text-cyan-300">Gemini</span>
+        </div>
 
-                <button className="text-zinc-400 hover:text-white transition">
+        <div className="flex items-center gap-2">
+          <Cpu size={18} className="text-cyan-400" />
 
-                    <Cpu size={20} />
+          <span>{system ? `${system.cpu.usage}%` : "--"}</span>
+        </div>
 
-                </button>
+        <div className="flex items-center gap-2">
+          <MemoryStick size={18} className="text-cyan-400" />
 
-                <button className="text-zinc-400 hover:text-white transition">
+          <span>{system ? `${system.ram.percent}%` : "--"}</span>
+        </div>
 
-                    <Settings size={20} />
+        <div className="flex items-center gap-2">
+          <BatteryCharging size={18} className="text-cyan-400" />
 
-                </button>
+          <span>
+            {system?.battery ? `${system.battery.percent}%` : "Desktop"}
+          </span>
+        </div>
 
-            </div>
+        <div className="flex items-center gap-2">
+          <Wifi size={18} className="text-emerald-400" />
 
-        </header>
-    );
+          <span className="text-emerald-400">Online</span>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <Clock3 size={18} className="text-cyan-400" />
+
+          <span>{time}</span>
+        </div>
+      </div>
+    </header>
+  );
 }

@@ -1,6 +1,8 @@
 from .system_info import system_monitor
 from .power import power_service
 
+from app.services.assistant.response_builder import response_builder
+
 
 class SystemService:
 
@@ -12,65 +14,65 @@ class SystemService:
 
         target = (command.target or "").lower()
 
-        # ---------------------------------------
-        # CPU
-        # ---------------------------------------
+        # ---------------- CPU ----------------
 
         if target in ["cpu", "processor"]:
 
             cpu = system_monitor.cpu()
 
             return (
-                f"CPU Usage: {cpu['usage']}%\n"
-                f"Cores: {cpu['cores']}\n"
-                f"Frequency: {cpu['frequency']} MHz"
+                f"Current CPU usage is {cpu['usage']}%.\n"
+                f"{cpu['cores']} cores running at "
+                f"{cpu['frequency']} MHz."
             )
 
-        # ---------------------------------------
-        # RAM
-        # ---------------------------------------
+        # ---------------- RAM ----------------
 
         if target in ["ram", "memory"]:
 
             ram = system_monitor.ram()
 
             return (
-                f"RAM Usage: {ram['percent']}%\n"
-                f"{ram['used']} GB / {ram['total']} GB"
+                f"Memory usage is {ram['percent']}%.\n"
+                f"{ram['used']} GB of "
+                f"{ram['total']} GB is currently in use."
             )
 
-        # ---------------------------------------
-        # Battery
-        # ---------------------------------------
+        # ---------------- Battery ----------------
 
         if target == "battery":
 
             battery = system_monitor.battery()
 
             if battery is None:
-                return "Battery information unavailable."
+                return "Sorry, Boss. Battery information is unavailable."
 
-            return (
-                f"Battery: {battery['percent']}%\n"
-                f"Charging: {'Yes' if battery['charging'] else 'No'}"
+            charging = (
+                "charging"
+                if battery["charging"]
+                else "not charging"
             )
 
-        # ---------------------------------------
-        # Disk
-        # ---------------------------------------
+            return (
+                f"Battery is at "
+                f"{battery['percent']}% "
+                f"and is currently {charging}."
+            )
+
+        # ---------------- Disk ----------------
 
         if target in ["disk", "storage"]:
 
             disk = system_monitor.disk()
 
             return (
-                f"Disk Usage: {disk['percent']}%\n"
-                f"{disk['used']} GB / {disk['total']} GB"
+                f"Storage usage is "
+                f"{disk['percent']}%.\n"
+                f"{disk['used']} GB of "
+                f"{disk['total']} GB is used."
             )
 
-        # ---------------------------------------
-        # System Status
-        # ---------------------------------------
+        # ---------------- System Report ----------------
 
         if target in [
             "system",
@@ -86,23 +88,23 @@ class SystemService:
             system = system_monitor.system()
 
             report = (
-                f"🖥️ System : {system['platform']}\n"
-                f"💻 CPU    : {cpu['usage']}%\n"
-                f"🧠 RAM    : {ram['percent']}%\n"
-                f"💾 Disk   : {disk['percent']}%"
+                f"System Status, Boss.\n\n"
+                f"Operating System : {system['platform']}\n"
+                f"CPU Usage        : {cpu['usage']}%\n"
+                f"Memory Usage     : {ram['percent']}%\n"
+                f"Disk Usage       : {disk['percent']}%"
             )
 
             if battery:
 
                 report += (
-                    f"\n🔋 Battery: {battery['percent']}%"
+                    f"\nBattery         : "
+                    f"{battery['percent']}%"
                 )
 
             return report
 
-        # ---------------------------------------
-        # Power Commands
-        # ---------------------------------------
+        # ---------------- Power ----------------
 
         if command.action == "shutdown":
 
@@ -116,7 +118,11 @@ class SystemService:
 
             return power_service.lock()
 
-        return None
+        # ---------------- Unknown ----------------
+
+        return response_builder.failed(
+            "I couldn't identify the requested system operation."
+        )
 
 
 system_service = SystemService()

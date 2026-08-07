@@ -1,5 +1,7 @@
 from fastapi import APIRouter
 
+from app.services.system.system_info import system_monitor
+
 router = APIRouter(
     prefix="/status",
     tags=["Status"],
@@ -10,12 +12,9 @@ router = APIRouter(
 def status():
 
     return {
-        "online": True,
-        "model": "Gemini",
-        "planner": "Ready",
-        "executor": "Ready",
-        "memory": "Ready",
-        "vision": "Idle",
-        "voice": "Idle",
-        "automation": "Idle",
+        "cpu": system_monitor.cpu(),
+        "ram": system_monitor.ram(),
+        "disk": system_monitor.disk(),
+        "battery": system_monitor.battery(),
+        "system": system_monitor.system(),
     }

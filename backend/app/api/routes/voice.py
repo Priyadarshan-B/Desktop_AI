@@ -30,12 +30,14 @@ async def speech_to_text_route(
 
         path = temp.name
 
+        print("\n========== AUDIO FILE ==========")
+        print("Saved:", path)
+
     text = speech_to_text.transcribe(path)
 
     return {
         "text": text,
     }
-
 
 # @router.post("/tts")
 # async def text_to_speech_route(

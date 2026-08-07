@@ -1,87 +1,119 @@
 import { useCallback } from "react";
 
-import { sendMessage, getConversation } from "../api/chat";
+import { streamChat } from "../api/chatStream";
+import { getConversation } from "../api/chat";
 import { getSessions } from "../api/session";
 
 import { useChatStore } from "../stores/chatStore";
+
+import sentenceSpeaker from "../services/sentenceSpeaker";
 
 export default function useChat() {
   const {
     sessionId,
     messages,
+
     addMessage,
+    updateLastAssistantMessage,
+
     setMessages,
     setSessionId,
     setLoading,
     setSessions,
   } = useChatStore();
 
-  const send = useCallback(
-    async (text: string) => {
-      const message = text.trim();
+  // =====================================================
+  // Shared Send Function (Keyboard + Voice)
+  // =====================================================
 
-      if (!message) return;
+  const send = useCallback(
+    async (
+      text: string,
+      options?: {
+        skipUserMessage?: boolean;
+      },
+    ) => {
+      if (!text.trim()) return;
+
+      sentenceSpeaker.clear();
+
+      if (!options?.skipUserMessage) {
+        addMessage({
+          role: "user",
+          content: text,
+        });
+      }
 
       addMessage({
-        role: "user",
-        content: message,
+        role: "assistant",
+        content: "",
       });
 
       setLoading(true);
 
       try {
-        const result = await sendMessage(sessionId, message);
+        await streamChat(sessionId, text, {
+          onToken(token) {
+            updateLastAssistantMessage(token);
 
-        if (result.session_id) {
-          setSessionId(result.session_id);
-        }
+            sentenceSpeaker.add(token);
+          },
 
-        addMessage({
-          role: "assistant",
-          content: result.response,
+          async onDone(id) {
+            sentenceSpeaker.flush();
+
+            setSessionId(id);
+
+            const sessions = await getSessions();
+
+            setSessions(sessions);
+
+            setLoading(false);
+          },
+
+          onError(error) {
+            console.error(error);
+
+            sentenceSpeaker.clear();
+
+            setLoading(false);
+          },
         });
+      } catch (err) {
+        console.error(err);
 
-        const sessions = await getSessions();
+        sentenceSpeaker.clear();
 
-        setSessions(sessions);
-
-        return result;
-      } catch (error) {
-        console.error("Failed to send message:", error);
-        throw error;
-      } finally {
         setLoading(false);
       }
     },
-    [sessionId, addMessage, setLoading, setSessionId, setSessions],
+    [sessionId],
   );
 
-  const loadConversation = useCallback(
-    async (id: number) => {
-      setLoading(true);
+  // =====================================================
+  // Load Conversation
+  // =====================================================
 
-      try {
-        const result = await getConversation(id);
+  const loadConversation = useCallback(async (id: number) => {
+    setLoading(true);
 
-        setMessages(result.messages ?? []);
+    try {
+      const result = await getConversation(id);
 
-        setSessionId(id);
+      setMessages(result.messages ?? []);
 
-        return result;
-      } catch (error) {
-        console.error("Failed to load conversation:", error);
-        throw error;
-      } finally {
-        setLoading(false);
-      }
-    },
-    [setLoading, setMessages, setSessionId],
-  );
+      setSessionId(id);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
   return {
     sessionId,
     messages,
+
     send,
+
     loadConversation,
   };
 }

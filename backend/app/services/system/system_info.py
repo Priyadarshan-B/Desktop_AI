@@ -28,16 +28,23 @@ class SystemMonitor:
         }
 
     def battery(self):
-
         battery = psutil.sensors_battery()
 
         if battery is None:
             return None
 
+        secs = battery.secsleft
+
+        if secs in (
+            psutil.POWER_TIME_UNKNOWN,
+            psutil.POWER_TIME_UNLIMITED,
+        ):
+            secs = None
+
         return {
-            "percent": battery.percent,
+            "percent": round(battery.percent),
             "charging": battery.power_plugged,
-            "seconds_left": battery.secsleft,
+            "seconds_left": secs,
         }
 
     def disk(self):
@@ -55,11 +62,14 @@ class SystemMonitor:
         return psutil.net_if_addrs()
 
     def system(self):
+        uname = platform.uname()
 
         return {
-            "hostname": socket.gethostname(),
-            "platform": platform.platform(),
-            "processor": platform.processor(),
+            "hostname": uname.node,
+            "platform": f"{uname.system} {uname.release}",
+            "processor": uname.processor,
+            "architecture": platform.machine(),
+            "python": platform.python_version(),
         }
 
 

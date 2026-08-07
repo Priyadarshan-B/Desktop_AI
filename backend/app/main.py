@@ -14,6 +14,10 @@ from app.api.routes.system import router as system_router
 from app.api.routes.files import router as files_router
 from app.api.routes.voice import router as voice_router
 from app.api.routes.status import router as status_router
+from app.api.routes.activity import router as activity_router
+from app.api.routes.ws import router as ws_router
+from app.api.routes.memory import router as memory_router
+
 
 Base.metadata.create_all(bind=engine)
 
@@ -43,6 +47,9 @@ app.include_router(system_router)
 app.include_router(files_router)
 app.include_router(voice_router)
 app.include_router(status_router)
+app.include_router(activity_router)
+app.include_router(ws_router)
+app.include_router(memory_router)
 
 @app.get("/")
 def home():

@@ -1,55 +1,100 @@
-from app.services.registry.command_registry import command_registry
+from sqlalchemy.orm import Session
 
+from app.services.registry.command_registry import command_registry
 import app.services.registry.register_services
+
+from app.core.event_bus import event_bus
 
 
 class Dispatcher:
 
-    def dispatch(self, command):
+    def dispatch(
+        self,
+        command,
+        db: Session | None = None,
+    ):
 
         intent = command.intent
 
         if not intent:
 
-            print("Dispatcher: No intent detected.")
+            event_bus.publish(
+                "Unknown Command",
+                command.original,
+                "warning",
+            )
 
             return None
-
-        print(f"Detected Intent : {intent}")
 
         service = command_registry.get(intent)
 
-        print(f"Service : {service}")
-
         if not service:
 
-            print(f"No service registered for intent '{intent}'.")
+            event_bus.publish(
+                "Unknown Service",
+                intent,
+                "error",
+            )
 
             return None
 
-        # Production Interface
-        if hasattr(service, "execute"):
+        event_bus.publish(
+            f"{intent.title()} Started",
+            command.original,
+            "info",
+        )
 
-            result = service.execute(
-                operation=command.action,
-                target=command.target,
-                entity=command.entity,
-                parameters=command.parameters,
-                command=command,
+        try:
+
+            # New Interface
+
+            if hasattr(service, "execute"):
+
+                result = service.execute(
+                    db=db,
+                    operation=command.action,
+                    target=command.target,
+                    entity=command.entity,
+                    parameters=command.parameters,
+                    command=command,
+                )
+
+            # Compatibility
+
+            elif hasattr(service, "handle"):
+
+                try:
+
+                    result = service.handle(
+                        command,
+                        db,
+                    )
+
+                except TypeError:
+
+                    result = service.handle(command)
+
+            else:
+
+                result = None
+
+            event_bus.publish(
+                f"{intent.title()} Completed",
+                str(result) if result else "Success",
+                "success",
             )
 
-        elif hasattr(service, "handle"):
+            return result
 
-            # Compatibility with services not yet migrated
-            result = service.handle(command)
+        except Exception as ex:
 
-        else:
+            event_bus.publish(
+                f"{intent.title()} Failed",
+                str(ex),
+                "error",
+            )
 
-            result = None
-
-        print(f"Service Result : {result}")
-
-        return result
+            raise
 
 
 dispatcher = Dispatcher()

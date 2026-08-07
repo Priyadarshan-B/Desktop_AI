@@ -11,6 +11,7 @@ from app.services.screenshot.screenshot_service import screenshot_service
 from app.services.ocr.ocr_service import ocr_service
 from app.services.vision.vision_service import vision_service
 from app.services.terminal.terminal_service import terminal_service
+from app.services.memory.memory_service import memory_service
 
 command_registry.register("application", application_service)
 command_registry.register("browser", browser_service)
@@ -25,4 +26,8 @@ command_registry.register("vision", vision_service)
 command_registry.register(
     "terminal",
     terminal_service,
+)
+command_registry.register(
+    "memory",
+    memory_service,
 )
